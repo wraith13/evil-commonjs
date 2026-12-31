@@ -320,7 +320,7 @@ var _this = this;
             }
             else {
                 evil.module.readyToCapture(absolutePath);
-                content.apply(null, requires.map(function (i) { return gThis.require(i); }));
+                content.apply(null, [gThis.require, window.module.exports, requires.map(function (i) { return gThis.require(i); })]);
                 evil.module.capture(absolutePath);
             }
         }

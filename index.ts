@@ -348,7 +348,7 @@ console.log(`evil-commonjs: require("${path}") -> "${absolutePath}"`, getCurrent
             else
             {
                 evil.module.readyToCapture(absolutePath);
-                content.apply(null, requires.map(i => gThis.require(i)));
+                content.apply(null, [gThis.require, window.module.exports, requires.map(i => gThis.require(i))]);
                 evil.module.capture(absolutePath);
             }
         }
